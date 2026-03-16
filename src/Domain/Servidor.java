@@ -16,37 +16,36 @@ import java.util.ArrayList;
  * @author evelin
  */
 public class Servidor {
-    
 
-    public  Servidor (){
-        //Puerto y host
+    public Servidor(){
+
         final int puerto = 3000;
 
         try {
-             //se crea el servidor que atiende a un puerto
-            ServerSocket socket = new ServerSocket(puerto);
-             System.out.println("Servidor esperando cliente...");
-            
-            // Se atiende una conexion de un cliente
-             Socket cliente = socket.accept();
-             System.out.println("Cliente conectado");
-                
-             //se prepara el objeto a mandar
-             Gestor gestor = new Gestor(); 
-             
-             ArrayList<Producto> productos = gestor.mostrarProductos();
-             
-           // ObjectInputStream entradaObjetos = new ObjectInputStream (entrada);
-            ObjectOutputStream salida = new ObjectOutputStream (cliente.getOutputStream());
-                
-            //se envia el objeto
-            salida.writeObject(productos);
-            System.out.println("Lista enviada al cliente ");
-            
-            //se cierra el socket con el cliente
-            cliente.close();
-            socket.close();
-        }catch (Exception e) {
+
+            ServerSocket servidor = new ServerSocket(puerto);
+            System.out.println("Servidor esperando clientes...");
+
+            while(true){
+
+                Socket cliente = servidor.accept();
+                System.out.println("Cliente conectado");
+
+                Gestor gestor = new Gestor();
+
+                ArrayList<Producto> productos = gestor.mostrarProductos();
+
+                ObjectOutputStream salida =
+                        new ObjectOutputStream(cliente.getOutputStream());
+
+                salida.writeObject(productos);
+
+                salida.flush();
+
+                cliente.close();
+            }
+
+        } catch (Exception e) {
             System.out.println(e);
         }
     }

@@ -4,47 +4,53 @@
  */
 package Domain;
 
-import java.io.InputStream;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.io.OutputStream;
-import java.net.Socket;
-import java.util.ArrayList;
 
 /**
  *
  * @author evelin
  */
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.net.Socket;
+import java.util.ArrayList;
+
 public class Cliente {
-    
-    
-    public Cliente() {
-        
-        
-        final int puerto = 3000;
-        String host = "localhost";
+
+    private final String host = "10.42.0.1";
+    private final int puerto = 3000;
+
+    public ArrayList<Producto> enviarProducto(Producto producto){
+
+        ArrayList<Producto> productos = null;
 
         try {
-             //se conecta el cliente
-            Socket socket = new Socket(host,puerto);
+
+            Socket socket = new Socket(host, puerto);
             System.out.println("Conectado al servidor");
-          
-                
-            //leer datos del cliente
-           ObjectInputStream entrada = new ObjectInputStream(socket.getInputStream());
-            
-            
-            ArrayList<Producto> productos = (ArrayList<Producto>) entrada.readObject();
-          System.out.println("Productos recibidos:");
-          
-            for (Producto p : productos) {
-                System.out.println(p);
-            }
+
+            ObjectOutputStream salida =
+                    new ObjectOutputStream(socket.getOutputStream());
+
+            ObjectInputStream entrada =
+                    new ObjectInputStream(socket.getInputStream());
+
+            //enviar producto
+            salida.writeObject(producto);
+            salida.flush();
+
+            System.out.println("Producto enviado");
+
+            //recibir lista actualizada
+            productos = (ArrayList<Producto>) entrada.readObject();
+
+            System.out.println("Lista recibida");
 
             socket.close();
-            
+
         } catch (Exception e) {
             System.out.println(e);
         }
+
+        return productos;
     }
 }
