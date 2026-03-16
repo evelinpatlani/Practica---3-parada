@@ -15,7 +15,8 @@ import java.net.Socket;
 import java.util.ArrayList;
 
 public class Cliente {
-
+    
+    //ip del que crea el host
     private final String host = "10.42.0.1";
     private final int puerto = 3000;
 

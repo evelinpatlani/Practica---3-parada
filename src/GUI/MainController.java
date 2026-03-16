@@ -4,6 +4,7 @@
  */
 package GUI;
 
+import Domain.Cliente;
 import Domain.Producto;
 import Logic.Gestor;
 import javafx.collections.FXCollections;
@@ -98,24 +99,45 @@ public class MainController {
     // Lógica de Negocio
     @FXML
     void guardarProducto() {
+
         String nombre = txtNombre.getText();
         String precio = txtPrecio.getText();
-        // Nota: En tu Gestor actual pasas (id, nombre, precio)
-        // He usado un ID aleatorio para el ejemplo
+
         String id = String.valueOf((int)(Math.random() * 1000));
-        
-        gestor.guardarProducto(id, nombre, precio);
-        
+
+        try {
+
+            int idInt = Integer.parseInt(id);
+            float precioFloat = Float.parseFloat(precio);
+
+            Producto producto = new Producto(idInt, nombre, precioFloat);
+
+            Cliente cliente = new Cliente();
+
+            ArrayList<Producto> lista = cliente.enviarProducto(producto);
+
+            if(lista != null){
+
+                ObservableList<Producto> data =
+                        FXCollections.observableArrayList(lista);
+
+                tableProductos.setItems(data);
+            }
+
+        } catch(Exception e){
+            e.printStackTrace();
+        }
+
         txtNombre.clear();
         txtPrecio.clear();
         txtDescuento.clear();
-        
+
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Éxito");
         alert.setHeaderText(null);
-        alert.setContentText("Producto guardado correctamente.");
+        alert.setContentText("Producto enviado al servidor.");
         alert.showAndWait();
-        
+
         showMostrarView();
     }
 
@@ -155,8 +177,26 @@ public class MainController {
     }
 
     private void actualizarTabla() {
-        ArrayList<Producto> lista = gestor.mostrarProductos();
-        ObservableList<Producto> data = FXCollections.observableArrayList(lista);
-        tableProductos.setItems(data);
+
+        try{
+
+            Cliente cliente = new Cliente();
+
+            // pedimos lista enviando producto vacío
+            Producto dummy = new Producto(0,"",0);
+
+            ArrayList<Producto> lista = cliente.enviarProducto(dummy);
+
+            if(lista != null){
+
+                ObservableList<Producto> data =
+                        FXCollections.observableArrayList(lista);
+
+                tableProductos.setItems(data);
+            }
+
+        }catch(Exception e){
+            e.printStackTrace();
+        }
     }
 }
