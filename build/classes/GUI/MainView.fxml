@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GUI.MainController" style="-fx-background-color: #f0f4f5;">
+    
+    <!-- SIDEBAR -->
+    <left>
+        <VBox prefWidth="220.0" spacing="20.0" style="-fx-background-color: #4a6b7a;">
+            <padding>
+                <Insets bottom="20.0" left="0.0" right="0.0" top="50.0" />
+            </padding>
+            <children>
+                <Label text="ProductSync" textFill="WHITE">
+                    <font><Font name="System Bold" size="22.0" /></font>
+                    <padding><Insets left="20.0" bottom="20.0"/></padding>
+                </Label>
+                <Button fx:id="btnCrear" maxWidth="Infinity" onAction="#showCrearView" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT; -fx-padding: 10 20;" text="Crear producto">
+                    <font><Font size="16.0" /></font>
+                </Button>
+                <Button fx:id="btnBuscar" maxWidth="Infinity" onAction="#showBuscarView" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT; -fx-padding: 10 20;" text="Buscar">
+                    <font><Font size="16.0" /></font>
+                </Button>
+                <Button fx:id="btnMostrar" maxWidth="Infinity" onAction="#showMostrarView" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT; -fx-padding: 10 20;" text="Mostrar">
+                    <font><Font size="16.0" /></font>
+                </Button>
+                <Region VBox.vgrow="ALWAYS" />
+                <Button onAction="#salir" style="-fx-background-color: transparent; -fx-text-fill: #b0bec5; -fx-padding: 10 20;" text="Salir" />
+            </children>
+        </VBox>
+    </left>
+
+    <!-- CONTENT AREA -->
+    <center>
+        <StackPane>
+            <children>
+                
+                <!-- VISTA CREAR PRODUCTO -->
+                <AnchorPane fx:id="viewCrear" visible="true">
+                    <children>
+                        <HBox alignment="CENTER" layoutX="0.0" layoutY="30.0" prefWidth="680.0">
+                            <children>
+                                <Label text="Crear Producto">
+                                    <font><Font name="System Bold" size="24.0" /></font>
+                                </Label>
+                            </children>
+                        </HBox>
+                        <VBox layoutX="140.0" layoutY="100.0" prefWidth="400.0" spacing="15.0" style="-fx-background-color: #e1e2e6; -fx-background-radius: 10; -fx-padding: 30;">
+                            <children>
+                                <Label text="Nombre:" />
+                                <TextField fx:id="txtNombre" style="-fx-background-radius: 5;" />
+                                <Label text="Precio:" />
+                                <TextField fx:id="txtPrecio" style="-fx-background-radius: 5;" />
+                                <Label text="Descuento:" />
+                                <TextField fx:id="txtDescuento" style="-fx-background-radius: 5;" />
+                                <HBox alignment="CENTER" spacing="50.0">
+                                    <padding><Insets top="20.0" /></padding>
+                                    <children>
+                                        <Button onAction="#cancelarCrear" style="-fx-background-color: #e5534b; -fx-text-fill: white; -fx-background-radius: 5;" text="Cancelar" prefWidth="100" />
+                                        <Button onAction="#guardarProducto" style="-fx-background-color: #69b34c; -fx-text-fill: white; -fx-background-radius: 5;" text="Aceptar" prefWidth="100" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </AnchorPane>
+
+                <!-- VISTA BUSCAR PRODUCTO -->
+                <AnchorPane fx:id="viewBuscar" visible="false">
+                    <children>
+                        <HBox layoutX="60.0" layoutY="30.0" prefHeight="50.0" prefWidth="560.0" style="-fx-background-color: #a9c2d6; -fx-background-radius: 5; -fx-alignment: CENTER; -fx-padding: 0 20;">
+                            <children>
+                                <Label text="Buscar Producto" textFill="#455a64">
+                                    <font><Font name="System Bold" size="18.0" /></font>
+                                </Label>
+                            </children>
+                        </HBox>
+                        <VBox layoutX="140.0" layoutY="100.0" prefWidth="400.0" spacing="10.0" style="-fx-background-color: #e1e2e6; -fx-background-radius: 10; -fx-padding: 30;">
+                            <children>
+                                <Label text="ID del Producto:" />
+                                <TextField fx:id="txtBuscarId" onAction="#buscarProducto" promptText="Presione Enter para buscar" style="-fx-background-radius: 5;" />
+                                <Separator />
+                                <Label text="Nombre:" />
+                                <TextField fx:id="txtResNombre" editable="false" style="-fx-background-radius: 5; -fx-background-color: #f4f4f4;" />
+                                <Label text="Precio:" />
+                                <TextField fx:id="txtResPrecio" editable="false" style="-fx-background-radius: 5; -fx-background-color: #f4f4f4;" />
+                            </children>
+                        </VBox>
+                    </children>
+                </AnchorPane>
+
+                <!-- VISTA MOSTRAR PRODUCTOS -->
+                <AnchorPane fx:id="viewMostrar" visible="false">
+                    <children>
+                        <HBox alignment="CENTER" layoutX="0.0" layoutY="30.0" prefWidth="680.0">
+                            <children>
+                                <Label text="LISTADO DE PRODUCTOS">
+                                    <font><Font name="System Bold" size="20.0" /></font>
+                                </Label>
+                            </children>
+                        </HBox>
+                        <TableView fx:id="tableProductos" layoutX="30.0" layoutY="80.0" prefHeight="420.0" prefWidth="620.0" style="-fx-border-color: #89c4eb; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-radius: 10;">
+                            <columns>
+                                <TableColumn fx:id="colId" prefWidth="80.0" text="Id" />
+                                <TableColumn fx:id="colNombre" prefWidth="300.0" text="Nombre" />
+                                <TableColumn fx:id="colPrecio" prefWidth="230.0" text="Precio" />
+                            </columns>
+                        </TableView>
+                    </children>
+                </AnchorPane>
+
+            </children>
+        </StackPane>
+    </center>
+</BorderPane>
