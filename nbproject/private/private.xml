@@ -3,10 +3,13 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/home/evelin/NetBeansProjects/Practica_3/src/Domain/Servidor.java</file>
-            <file>file:/home/evelin/NetBeansProjects/Practica_3/src/Domain/Producto.java</file>
+            <file>file:/home/evelin/NetBeansProjects/Practica_3/src/GUI/Practica_3.java</file>
             <file>file:/home/evelin/NetBeansProjects/Practica_3/src/Domain/Cliente.java</file>
+            <file>file:/home/evelin/NetBeansProjects/Practica_3/src/Domain/Producto.java</file>
+            <file>file:/home/evelin/NetBeansProjects/Practica_3/src/Domain/Servidor.java</file>
             <file>file:/home/evelin/NetBeansProjects/Practica_3/src/Domain/Archivo.java</file>
+            <file>file:/home/evelin/NetBeansProjects/Practica_3/src/GUI/MainController.java</file>
+            <file>file:/home/evelin/NetBeansProjects/Practica_3/src/GUI/MainView.fxml</file>
             <file>file:/home/evelin/NetBeansProjects/Practica_3/src/Logic/Gestor.java</file>
         </group>
     </open-files>

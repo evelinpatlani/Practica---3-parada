@@ -1,20 +1,12 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Domain;
 
-
 import Logic.Gestor;
+import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
 
-/**
- *
- * @author evelin
- */
 public class Servidor {
 
     public Servidor(){
@@ -26,27 +18,50 @@ public class Servidor {
             ServerSocket servidor = new ServerSocket(puerto);
             System.out.println("Servidor esperando clientes...");
 
+            Gestor gestor = new Gestor(); // 🔥 SOLO UNA VEZ
+
             while(true){
 
                 Socket cliente = servidor.accept();
                 System.out.println("Cliente conectado");
 
-                Gestor gestor = new Gestor();
-
-                ArrayList<Producto> productos = gestor.mostrarProductos();
+                ObjectInputStream entrada =
+                        new ObjectInputStream(cliente.getInputStream());
 
                 ObjectOutputStream salida =
                         new ObjectOutputStream(cliente.getOutputStream());
 
-                salida.writeObject(productos);
+                // 🔥 LEER producto del cliente
+                Producto producto = (Producto) entrada.readObject();
 
+                // 🔥 SOLO guardar si tiene datos reales
+                if(producto.getNombre() != null && !producto.getNombre().isEmpty()){
+                    
+                    gestor.guardarProducto(
+                        String.valueOf(producto.getId()),
+                        producto.getNombre(),
+                        String.valueOf(producto.getPrecio())
+                    );
+
+                    System.out.println("Producto guardado: " + producto);
+                }
+
+                // 🔥 enviar lista actualizada
+                ArrayList<Producto> productos = gestor.mostrarProductos();
+
+                salida.writeObject(productos);
                 salida.flush();
 
                 cliente.close();
             }
 
         } catch (Exception e) {
-            System.out.println(e);
+            e.printStackTrace();
         }
+    }
+
+    // 🔥 MUY IMPORTANTE
+    public static void main(String[] args) {
+        new Servidor();
     }
 }
