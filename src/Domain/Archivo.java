@@ -95,7 +95,7 @@ public class Archivo {
         try (ObjectOutputStream oos =
                 new ObjectOutputStream(new FileOutputStream(rutaArchivo))) {
 
-            oos.reset(); // limpia referencias
+            oos.reset(); 
             oos.writeObject(productos);
 
         } catch (IOException e) {

@@ -18,7 +18,7 @@ public class Servidor {
             ServerSocket servidor = new ServerSocket(puerto);
             System.out.println("Servidor esperando clientes...");
 
-            Gestor gestor = new Gestor(); // 🔥 SOLO UNA VEZ
+            Gestor gestor = new Gestor(); 
 
             while(true){
 
@@ -34,7 +34,7 @@ public class Servidor {
                 // 🔥 LEER producto del cliente
                 Producto producto = (Producto) entrada.readObject();
 
-                // 🔥 SOLO guardar si tiene datos reales
+                // 🔥 SOLO guardar si hay datos reales
                 if(producto.getNombre() != null && !producto.getNombre().isEmpty()){
                     
                     gestor.guardarProducto(
@@ -60,7 +60,6 @@ public class Servidor {
         }
     }
 
-    // 🔥 MUY IMPORTANTE
     public static void main(String[] args) {
         new Servidor();
     }

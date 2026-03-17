@@ -144,8 +144,7 @@ public class MainController {
     @FXML
     void buscarProducto() {
         String id = txtBuscarId.getText();
-        // Aquí llamarías a tu método de búsqueda en el gestor
-        // Por ahora simulamos la búsqueda en la lista actual
+        
         Producto p = gestor.mostrarProductos().stream()
                 .filter(prod -> String.valueOf(prod.getId()).equals(id))
                 .findFirst().orElse(null);
@@ -182,7 +181,6 @@ public class MainController {
 
             Cliente cliente = new Cliente();
 
-            // pedimos lista enviando producto vacío
             Producto dummy = new Producto(0,"",0);
 
             ArrayList<Producto> lista = cliente.enviarProducto(dummy);
